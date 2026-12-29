@@ -16,7 +16,7 @@
 
 I'm an AI Engineer in Italy. I hold a master's degree in Computer Engineering (AI & Machine Learning) from the University of Calabria, where my thesis became **Legal GraphRAG**.
 
-I like the part of the problem where the model is not enough: a missing cross-reference, a memory ceiling, a query that must not run, a write that needs a human before it lands. Most of what I build starts from a constraint like that, and I try to leave behind the benchmark that says whether it worked.
+I work mostly in Python with LangGraph, Neo4j and PySpark. My repositories are where I test ideas in retrieval, knowledge graphs and LLM agents, and I try to keep the benchmark and the negative results next to the code.
 
 **Open to AI Engineer / Machine Learning Engineer roles, fully remote from Italy.**
 
@@ -26,7 +26,8 @@ I like the part of the problem where the model is not enough: a missing cross-re
 
 - **Structured retrieval and GraphRAG** — hybrid search combined with explicit graph structure over legal texts: cross-references, abrogations, citation-level provenance.
 - **Retrieval evaluation** — what a graph actually adds over a baseline, measured; negative results kept.
-- **Reliable LLM agents** — SQL validated before it runs, statistical guards on small samples, a human before any write.
+- **Reliable LLM agents** — designing agents that refuse or ask for approval when the evidence is weak, instead of answering at all costs.
+- **Alternative uses of transformers** — beyond generation: embeddings and rerankers, perplexity and burstiness as signals, representations as features for other models.
 
 ---
 
