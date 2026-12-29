@@ -86,7 +86,6 @@ I like the part of the problem where the model is not enough: a missing cross-re
   <img src="https://streak-stats.demolab.com?user=gabrielefuoco&amp;theme=tokyonight&amp;hide_border=true&amp;disable_animations=true" alt="Current and longest streak" width="495" />
 </p>
 
-<!-- Snake: uncomment when the gabrielefuoco/gabrielefuoco repo exists and the Generate snake workflow has run once.
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake-dark.svg" />
@@ -94,4 +93,3 @@ I like the part of the problem where the model is not enough: a missing cross-re
   <img alt="Contribution graph snake animation" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake.svg" width="100%" />
 </picture>
 </p>
--->
