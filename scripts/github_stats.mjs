@@ -1,26 +1,29 @@
 #!/usr/bin/env node
-// Generates profile/github-stats.svg from public GitHub data.
+// Generates profile/github-card.svg: profile stats + the animated contribution
+// heatmap (snake) embedded in the same card.
 //
 // Data sources (no private data needed):
 //   - github.com/users/<user>/contributions  -> 12-month contribution calendar + total
 //   - GET /search/commits?q=author:<user>     -> public commits total
 //   - GET /users/<user>                       -> public repos + account creation year
+//   - SNAKE_SVG                               -> snk-generated animated heatmap (dark palette)
 //
 // Usage:
-//   node scripts/github_stats.mjs
-//   GITHUB_TOKEN=... node scripts/github_stats.mjs   (higher API rate limit)
-//   STATS_OUT=/path/to/out.svg node scripts/github_stats.mjs
+//   SNAKE_SVG=dist/snake.svg node scripts/github_stats.mjs
+//   GITHUB_TOKEN=... SNAKE_SVG=dist/snake.svg node scripts/github_stats.mjs
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
 const USER = process.env.GITHUB_USER || 'gabrielefuoco';
-const OUT = resolve(process.env.STATS_OUT || 'profile/github-stats.svg');
+const OUT = resolve(process.env.STATS_OUT || 'profile/github-card.svg');
+const SNAKE_SVG = process.env.SNAKE_SVG || '';
 const TOKEN = process.env.GITHUB_TOKEN || '';
 
 const W = 820;
-const H = 176;
 const PAD = 28;
+const SNAKE_Y = 154;
+const BOTTOM_PAD = 14;
 
 const BG_TOP = '#0b0f19';
 const BG_BOTTOM = '#101827';
@@ -88,15 +91,34 @@ function streaks(days) {
   return { current, longest };
 }
 
-function buildSvg({ user, commits, totalContrib, streaks: s }) {
-  const headers = [
+function parseSnake(raw) {
+  const openMatch = raw.match(/<svg\b([^>]*)>/i);
+  const closeAt = raw.lastIndexOf('</svg>');
+  if (!openMatch || closeAt < 0) throw new Error('Invalid snake SVG');
+
+  const attrs = openMatch[1];
+  const viewBox = attrs.match(/\bviewBox="([^"]+)"/)?.[1];
+  if (!viewBox) throw new Error('Snake SVG has no viewBox');
+
+  const [, , vbWidth, vbHeight] = viewBox.trim().split(/\s+/).map(Number);
+  if (!vbWidth || !vbHeight) throw new Error(`Invalid snake viewBox: ${viewBox}`);
+
+  let inner = raw.slice(openMatch.index + openMatch[0].length, closeAt);
+  inner = inner.replace(/<desc>[\s\S]*?<\/desc>/i, '').trim();
+
+  return { viewBox, vbWidth, vbHeight, inner };
+}
+
+function buildSvg({ user, commits, totalContrib, streaks: s, snake }) {
+  const statsData = [
     { value: totalContrib.toLocaleString('en-US'), label: 'contributions · last 12 months' },
     { value: commits.toLocaleString('en-US'), label: 'public commits' },
     { value: String(s.current), label: 'current streak · days' },
     { value: String(s.longest), label: 'longest streak · days' },
   ];
-  const colW = (W - PAD * 2) / headers.length;
-  const stats = headers
+  const contentW = W - PAD * 2;
+  const colW = contentW / statsData.length;
+  const stats = statsData
     .map((h, i) => {
       const cx = PAD + colW * (i + 0.5);
       return (
@@ -105,6 +127,10 @@ function buildSvg({ user, commits, totalContrib, streaks: s }) {
       );
     })
     .join('');
+
+  const snakeW = contentW;
+  const snakeH = (snakeW * snake.vbHeight) / snake.vbWidth;
+  const H = Math.ceil(SNAKE_Y + snakeH + BOTTOM_PAD);
 
   const joinedYear = new Date(user.created_at).getUTCFullYear();
   const rightMeta = `${user.public_repos} public repos · since ${joinedYear}`;
@@ -129,17 +155,24 @@ function buildSvg({ user, commits, totalContrib, streaks: s }) {
   <line x1="${PAD}" y1="59" x2="${W - PAD}" y2="59" stroke="${BORDER}" stroke-width="1"/>
 
   ${stats}
+
+  <svg x="${PAD}" y="${SNAKE_Y}" width="${n(snakeW)}" height="${n(snakeH)}" viewBox="${snake.viewBox}" preserveAspectRatio="xMidYMid meet">
+    ${snake.inner}
+  </svg>
 </svg>
 `;
 }
 
 async function main() {
-  const [user, search, html] = await Promise.all([
+  if (!SNAKE_SVG) throw new Error('SNAKE_SVG env var is required (path to snk SVG)');
+
+  const [user, search, html, snakeRaw] = await Promise.all([
     getJson(`https://api.github.com/users/${USER}`),
     // Unauthenticated on purpose: the search must count public commits only,
     // the same for a local run and for the workflow's GITHUB_TOKEN.
     getJson(`https://api.github.com/search/commits?q=author:${USER}&per_page=1`, false),
     getText(`https://github.com/users/${USER}/contributions`),
+    readFile(resolve(SNAKE_SVG), 'utf8'),
   ]);
 
   const { days, total } = parseCalendar(html);
@@ -153,6 +186,7 @@ async function main() {
     commits,
     totalContrib: total,
     streaks: streaks(days),
+    snake: parseSnake(snakeRaw),
   });
 
   await mkdir(dirname(OUT), { recursive: true });

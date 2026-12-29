@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 jobs:
-  stats:
+  card:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -24,21 +24,28 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Generate stats card
-        run: node scripts/github_stats.mjs
+      - name: Generate snake heatmap SVG
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?color_snake=%2338bdf8&color_dots=%23172033,%231e3a5f,%232563a8,%2338bdf8,%23a5f3fc
+
+      - name: Generate profile card
+        run: SNAKE_SVG=dist/snake.svg node scripts/github_stats.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- profile/github-stats.svg; then
+          if git diff --quiet -- profile/github-card.svg; then
             echo "No changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/github-stats.svg
-          git commit -m "Update GitHub stats card"
+          git add profile/github-card.svg
+          git commit -m "Update GitHub card"
           git push

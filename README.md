@@ -83,13 +83,5 @@ I like the part of the problem where the model is not enough: a missing cross-re
 ### 📊 GitHub
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/github-stats.svg" alt="GitHub activity: contributions, commits and streaks" width="820" />
-</p>
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake.svg" />
-  <img alt="Contribution graph snake animation" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake.svg" width="820" />
-</picture>
+  <img src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/github-card.svg" alt="GitHub activity: contributions, public commits, streaks and animated contribution graph" width="820" />
 </p>
