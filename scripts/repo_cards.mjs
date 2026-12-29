@@ -2,7 +2,8 @@
 // Generates the project cards for the profile README (profile/pins/<repo>.svg).
 // Run from github-profile/: node scripts/repo_cards.mjs
 //
-// Titles match the portfolio at https://gabrielefuoco.dev (portfolio/src/data/projects.ts).
+// Titles and taglines match the portfolio at https://gabrielefuoco.dev
+// (portfolio/src/data/projects.ts; English tagline field).
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -10,7 +11,7 @@ import { join, resolve } from 'node:path';
 const OUT_DIR = resolve(process.env.PINS_OUT || 'profile/pins');
 
 const W = 270;
-const H = 112;
+const H = 148;
 const PAD = 14;
 
 const BG_TOP = '#0b0f19';
@@ -22,47 +23,54 @@ const META = '#94a3b8';
 const ARROW = '#38bdf8';
 
 const FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif";
+const WRAP_COLS = 48;
 
 const projects = [
   {
     repo: 'legal-graph-rag',
     titleLines: ['Legal GraphRAG'],
-    lines: ['Hybrid GraphRAG over Italian legislation:', 'articles, cross-references, abrogations.'],
+    tagline:
+      'Hybrid RAG over Italian legislation: a deterministic Neo4j knowledge graph and TESEO semantics, fused with Vector + BM25 via Reciprocal Rank Fusion',
     language: 'Python',
     color: '#3572A5',
   },
   {
     repo: 'Spark-Data-Agent',
     titleLines: ['Spark Data Agent'],
-    lines: ['Analytical agent over a Spark lakehouse', 'that validates every query before it runs.'],
+    tagline:
+      'Conversational agent over an Apache Spark Medallion lakehouse: AST-validated SQL with an allowlist, quarantined bad records and no write without human approval',
     language: 'Python',
     color: '#3572A5',
   },
   {
     repo: 'YACA',
     titleLines: ['Graph Recommendation Engine'],
-    lines: ['Recommendation engine for Stremio: local', 'graph and SQL instead of a discovery API.'],
+    tagline:
+      'A 76,497-title graph built from 14 edge types — co-viewing, semantics, cast, crew — with a dense student trained on the graph and a frozen SHA-256 recipe',
     language: 'Python',
     color: '#3572A5',
   },
   {
     repo: 'edu-agent',
     titleLines: ['Educator Assistant —', 'Telegram Multi-Agent'],
-    lines: ['Telegram multi-agent assistant for an', 'educator, with approval on every write.'],
+    tagline:
+      'Multi-agent LangGraph assistant on Telegram for educators: voice transcription, agenda and session management, note diaries and DOCX export, with human-in-the-loop confirmation enforced in code',
     language: 'Python',
     color: '#3572A5',
   },
   {
     repo: 'Reddit-GraphRAG',
     titleLines: ['Reddit GraphRAG'],
-    lines: ['GraphRAG over Reddit discussions:', 'entities, stances, community summaries.'],
+    tagline:
+      'From Reddit threads to a Neo4j knowledge graph: political entities and stance (for, against or neutral), 768-d embeddings, Leiden communities (γ = 1.5) and a GraphRAG answer with hierarchical retrieval',
     language: 'Python',
     color: '#3572A5',
   },
   {
     repo: 'High-Precision-Sports-Ball-Tracking',
     titleLines: ['Sports Ball Tracking — YOLO11'],
-    lines: ['YOLO11s detector plus trajectory', 'post-processing under occlusion.'],
+    tagline:
+      'Ball detection and tracking in video: YOLO11s with a frozen P5 head and 1088 px input, then a post-processing pipeline that turns per-frame detections into a physically plausible trajectory',
     language: 'Jupyter Notebook',
     color: '#DA5B0B',
   },
@@ -71,12 +79,36 @@ const projects = [
 const esc = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+function wrap(text, maxChars) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let current = '';
+  for (const word of words) {
+    if (((current ? `${current} ` : '') + word).length > maxChars) {
+      if (current) lines.push(current);
+      current = word;
+    } else {
+      current = current ? `${current} ${word}` : word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
 function card(p) {
-  const titleFirstY = p.titleLines.length === 1 ? 33 : 25;
+  const descLines = wrap(p.tagline, WRAP_COLS);
+  const titleY = p.titleLines.length === 1 ? 33 : 25;
   const titleSvg = p.titleLines
     .map(
       (line, i) =>
-        `<text x="${PAD}" y="${titleFirstY + i * 15}" font-family="${FONT}" font-size="13.5" font-weight="700" fill="${TITLE}">${esc(line)}</text>`,
+        `<text x="${PAD}" y="${titleY + i * 15}" font-family="${FONT}" font-size="13.5" font-weight="700" fill="${TITLE}">${esc(line)}</text>`,
+    )
+    .join('\n  ');
+
+  const descSvg = descLines
+    .map(
+      (line, i) =>
+        `<text x="${PAD}" y="${60 + i * 14}" font-family="${FONT}" font-size="10.2" fill="${DESC}">${esc(line)}</text>`,
     )
     .join('\n  ');
 
@@ -90,10 +122,9 @@ function card(p) {
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="url(#bg)" stroke="${BORDER}"/>
   ${titleSvg}
   <text x="${W - PAD}" y="27" text-anchor="end" font-family="${FONT}" font-size="14" fill="${ARROW}">↗</text>
-  <text x="${PAD}" y="62" font-family="${FONT}" font-size="10.5" fill="${DESC}">${esc(p.lines[0])}</text>
-  <text x="${PAD}" y="76" font-family="${FONT}" font-size="10.5" fill="${DESC}">${esc(p.lines[1])}</text>
-  <circle cx="${PAD + 4}" cy="96" r="3.2" fill="${p.color}"/>
-  <text x="${PAD + 13}" y="100" font-family="${FONT}" font-size="10.5" fill="${META}">${esc(p.language)}</text>
+  ${descSvg}
+  <circle cx="${PAD + 4}" cy="132" r="3.2" fill="${p.color}"/>
+  <text x="${PAD + 13}" y="136" font-family="${FONT}" font-size="10.5" fill="${META}">${esc(p.language)}</text>
 </svg>
 `;
 }
@@ -102,5 +133,5 @@ await mkdir(OUT_DIR, { recursive: true });
 for (const p of projects) {
   const path = join(OUT_DIR, `${p.repo}.svg`);
   await writeFile(path, card(p), 'utf8');
-  console.log(`wrote ${path}`);
+  console.log(`wrote ${path} (${wrap(p.tagline, WRAP_COLS).length} desc lines)`);
 }

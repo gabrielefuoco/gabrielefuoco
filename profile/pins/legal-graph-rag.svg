@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="270" height="112" viewBox="0 0 270 112" role="img" aria-label="Legal GraphRAG">
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="148" viewBox="0 0 270 148" role="img" aria-label="Legal GraphRAG">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0b0f19"/>
       <stop offset="1" stop-color="#101827"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="269" height="111" rx="10" fill="url(#bg)" stroke="#223047"/>
+  <rect x="0.5" y="0.5" width="269" height="147" rx="10" fill="url(#bg)" stroke="#223047"/>
   <text x="14" y="33" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Legal GraphRAG</text>
   <text x="256" y="27" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" fill="#38bdf8">↗</text>
-  <text x="14" y="62" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Hybrid GraphRAG over Italian legislation:</text>
-  <text x="14" y="76" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">articles, cross-references, abrogations.</text>
-  <circle cx="18" cy="96" r="3.2" fill="#3572A5"/>
-  <text x="27" y="100" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Python</text>
+  <text x="14" y="60" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" fill="#94a3b8">Hybrid RAG over Italian legislation: a</text>
+  <text x="14" y="74" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" fill="#94a3b8">deterministic Neo4j knowledge graph and TESEO</text>
+  <text x="14" y="88" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" fill="#94a3b8">semantics, fused with Vector + BM25 via</text>
+  <text x="14" y="102" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" fill="#94a3b8">Reciprocal Rank Fusion</text>
+  <circle cx="18" cy="132" r="3.2" fill="#3572A5"/>
+  <text x="27" y="136" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Python</text>
 </svg>
