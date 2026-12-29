@@ -8,7 +8,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
-const OUT_DIR = resolve(process.env.PINS_OUT || 'profile/pins');
+const OUT_DIR = resolve(process.env.PINS_OUT || 'profile/projects');
 
 const W = 270;
 const H = 148;
