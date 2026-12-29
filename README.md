@@ -81,6 +81,25 @@ My work centers on LLM agents and retrieval, and extends into other areas of com
 
 ---
 
+<details open>
+  <summary><h3>📌 Top projects</h3></summary>
+
+  <p align="left">
+    <a href="https://github.com/gabrielefuoco/legal-graph-rag"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/pins/legal-graph-rag.svg" alt="Legal GraphRAG" /></a>
+    <a href="https://github.com/gabrielefuoco/Spark-Data-Agent"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/pins/Spark-Data-Agent.svg" alt="Spark Data Agent" /></a>
+    <a href="https://github.com/gabrielefuoco/YACA"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/pins/YACA.svg" alt="YACA" /></a>
+    <a href="https://github.com/gabrielefuoco/edu-agent"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/pins/edu-agent.svg" alt="edu-agent" /></a>
+    <a href="https://github.com/gabrielefuoco/Reddit-GraphRAG"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/pins/Reddit-GraphRAG.svg" alt="Reddit GraphRAG" /></a>
+    <a href="https://github.com/gabrielefuoco/High-Precision-Sports-Ball-Tracking"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/pins/High-Precision-Sports-Ball-Tracking.svg" alt="High-Precision Ball Tracking" /></a>
+  </p>
+
+  <p align="left">
+    <a href="https://github.com/gabrielefuoco?tab=repositories"><img src="https://img.shields.io/badge/All%20repositories-1A1B27?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="All repositories" /></a>
+  </p>
+</details>
+
+---
+
 ### 📊 GitHub
 
 <p align="center">
