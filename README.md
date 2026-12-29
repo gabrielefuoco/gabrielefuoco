@@ -83,17 +83,13 @@ I like the part of the problem where the model is not enough: a missing cross-re
 ### 📊 GitHub
 
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=gabrielefuoco&amp;theme=tokyonight" alt="Contributions in the last year" width="700" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=gabrielefuoco&amp;theme=tokyonight&amp;hide_border=true&amp;disable_animations=true" alt="Current and longest streak" width="700" />
+  <img src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/github-stats.svg" alt="GitHub activity: contributions, commits and streaks" width="820" />
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake.svg" />
-  <img alt="Contribution graph snake animation" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake.svg" width="700" />
+  <img alt="Contribution graph snake animation" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake.svg" width="820" />
 </picture>
 </p>
