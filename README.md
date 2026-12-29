@@ -14,11 +14,19 @@
 
 ---
 
-I'm an AI Engineer in Italy, working fully remote. I hold a master's degree in Computer Engineering (AI & Machine Learning) from the University of Calabria, where my thesis became **Legal GraphRAG**.
+I'm an AI Engineer in Italy. I hold a master's degree in Computer Engineering (AI & Machine Learning) from the University of Calabria, where my thesis became **Legal GraphRAG**.
 
 I like the part of the problem where the model is not enough: a missing cross-reference, a memory ceiling, a query that must not run, a write that needs a human before it lands. Most of what I build starts from a constraint like that, and I try to leave behind the benchmark that says whether it worked.
 
 **Open to AI Engineer / Machine Learning Engineer roles, fully remote from Italy.**
+
+---
+
+### 🔬 Research interests
+
+- **Structured retrieval and GraphRAG** — hybrid search combined with explicit graph structure over legal texts: cross-references, abrogations, citation-level provenance.
+- **Retrieval evaluation** — what a graph actually adds over a baseline, measured; negative results kept.
+- **Reliable LLM agents** — SQL validated before it runs, statistical guards on small samples, a human before any write.
 
 ---
 
@@ -75,21 +83,17 @@ I like the part of the problem where the model is not enough: a missing cross-re
 ### 📊 GitHub
 
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=gabrielefuoco&amp;theme=tokyonight" alt="Contributions in the last year" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=gabrielefuoco&amp;theme=tokyonight" alt="Contributions in the last year" width="700" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Dauthor%3Agabrielefuoco%26per_page%3D1&amp;query=total_count&amp;label=total%20commits&amp;style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=1A1B27&amp;color=70A5FD" alt="Total commits" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=gabrielefuoco&amp;theme=tokyonight&amp;hide_border=true&amp;disable_animations=true" alt="Current and longest streak" width="495" />
+  <img src="https://streak-stats.demolab.com?user=gabrielefuoco&amp;theme=tokyonight&amp;hide_border=true&amp;disable_animations=true" alt="Current and longest streak" width="700" />
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake.svg" />
-  <img alt="Contribution graph snake animation" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake.svg" width="100%" />
+  <img alt="Contribution graph snake animation" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/output/github-snake.svg" width="700" />
 </picture>
 </p>
