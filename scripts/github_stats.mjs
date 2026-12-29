@@ -19,22 +19,16 @@ const OUT = resolve(process.env.STATS_OUT || 'profile/github-stats.svg');
 const TOKEN = process.env.GITHUB_TOKEN || '';
 
 const W = 820;
-const H = 316;
+const H = 176;
 const PAD = 28;
-
-const CELL = 11;
-const GAP = 3.2;
-const STRIDE = CELL + GAP;
 
 const BG_TOP = '#0b0f19';
 const BG_BOTTOM = '#101827';
 const BORDER = '#223047';
 const TEXT = '#f8fafc';
 const MUTED = '#94a3b8';
-const DIMMER = '#64748b';
 const ACCENT_FROM = '#7dd3fc';
 const ACCENT_TO = '#818cf8';
-const HEAT = ['#172033', '#1e3a5f', '#2563a8', '#38bdf8', '#a5f3fc'];
 
 const FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif";
 
@@ -94,36 +88,7 @@ function streaks(days) {
   return { current, longest };
 }
 
-function buildSvg({ user, commits, totalContrib, days, streaks: s }) {
-  const DAY_MS = 86_400_000;
-  const times = days.map((d) => Date.parse(`${d.date}T00:00:00Z`));
-  const firstMs = new Date(times[0]).getUTCDay(); // first week starts on Sunday
-  const gridStart = times[0] - firstMs * DAY_MS;
-  const weeks = Math.floor((times[times.length - 1] - gridStart) / DAY_MS / 7) + 1;
-
-  const gridW = weeks * STRIDE - GAP;
-  const gridX = (W - gridW) / 2;
-  const gridY = 193;
-
-  const monthLabels = [];
-  for (const day of days) {
-    if (!day.date.endsWith('-01')) continue;
-    const t = Date.parse(`${day.date}T00:00:00Z`);
-    const col = Math.floor((t - gridStart) / DAY_MS / 7);
-    const label = new Date(t).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
-    monthLabels.push({ label, x: gridX + col * STRIDE });
-  }
-
-  let cells = '';
-  for (let i = 0; i < days.length; i += 1) {
-    const t = times[i];
-    const col = Math.floor((t - gridStart) / DAY_MS / 7);
-    const row = new Date(t).getUTCDay();
-    const x = gridX + col * STRIDE;
-    const y = gridY + row * STRIDE;
-    cells += `<rect x="${n(x)}" y="${n(y)}" width="${CELL}" height="${CELL}" rx="2.4" fill="${HEAT[days[i].level]}"/>`;
-  }
-
+function buildSvg({ user, commits, totalContrib, streaks: s }) {
   const headers = [
     { value: totalContrib.toLocaleString('en-US'), label: 'contributions · last 12 months' },
     { value: commits.toLocaleString('en-US'), label: 'public commits' },
@@ -135,21 +100,14 @@ function buildSvg({ user, commits, totalContrib, days, streaks: s }) {
     .map((h, i) => {
       const cx = PAD + colW * (i + 0.5);
       return (
-        `<text x="${n(cx)}" y="120" text-anchor="middle" font-family="${FONT}" font-size="38" font-weight="700" fill="url(#num)">${esc(h.value)}</text>` +
-        `<text x="${n(cx)}" y="143" text-anchor="middle" font-family="${FONT}" font-size="11.5" fill="${MUTED}">${esc(h.label)}</text>`
+        `<text x="${n(cx)}" y="121" text-anchor="middle" font-family="${FONT}" font-size="42" font-weight="700" fill="url(#num)">${esc(h.value)}</text>` +
+        `<text x="${n(cx)}" y="145" text-anchor="middle" font-family="${FONT}" font-size="12" fill="${MUTED}">${esc(h.label)}</text>`
       );
     })
     .join('');
 
   const joinedYear = new Date(user.created_at).getUTCFullYear();
   const rightMeta = `${user.public_repos} public repos · since ${joinedYear}`;
-
-  const months = monthLabels
-    .map(
-      (m) =>
-        `<text x="${n(m.x)}" y="184" font-family="${FONT}" font-size="10" fill="${DIMMER}">${esc(m.label)}</text>`,
-    )
-    .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="GitHub activity of ${esc(USER)}">
   <defs>
@@ -165,19 +123,12 @@ function buildSvg({ user, commits, totalContrib, days, streaks: s }) {
 
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="14" fill="url(#bg)" stroke="${BORDER}"/>
 
-  <text x="${PAD}" y="44" font-family="${FONT}" font-size="20" font-weight="700" fill="${TEXT}">${esc(USER)}</text>
-  <text x="${W - PAD}" y="43" text-anchor="end" font-family="${FONT}" font-size="12" fill="${MUTED}">${esc(rightMeta)}</text>
+  <text x="${PAD}" y="42" font-family="${FONT}" font-size="20" font-weight="700" fill="${TEXT}">${esc(USER)}</text>
+  <text x="${W - PAD}" y="41" text-anchor="end" font-family="${FONT}" font-size="12" fill="${MUTED}">${esc(rightMeta)}</text>
 
-  <line x1="${PAD}" y1="61" x2="${W - PAD}" y2="61" stroke="${BORDER}" stroke-width="1"/>
+  <line x1="${PAD}" y1="59" x2="${W - PAD}" y2="59" stroke="${BORDER}" stroke-width="1"/>
 
   ${stats}
-
-  <line x1="${PAD}" y1="159" x2="${W - PAD}" y2="159" stroke="${BORDER}" stroke-width="1"/>
-
-  ${months}
-  <g shape-rendering="geometricPrecision">
-    ${cells}
-  </g>
 </svg>
 `;
 }
@@ -201,7 +152,6 @@ async function main() {
     user,
     commits,
     totalContrib: total,
-    days,
     streaks: streaks(days),
   });
 
