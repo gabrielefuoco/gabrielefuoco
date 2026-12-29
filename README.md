@@ -85,12 +85,12 @@ My work centers on LLM agents and retrieval, and extends into other areas of com
   <summary><h3>📌 Top projects</h3></summary>
 
   <p align="left">
-    <a href="https://github.com/gabrielefuoco/legal-graph-rag"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects/legal-graph-rag.svg" alt="Legal GraphRAG" /></a>
-    <a href="https://github.com/gabrielefuoco/Spark-Data-Agent"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects/Spark-Data-Agent.svg" alt="Spark Data Agent" /></a>
-    <a href="https://github.com/gabrielefuoco/YACA"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects/YACA.svg" alt="Graph Recommendation Engine" /></a>
-    <a href="https://github.com/gabrielefuoco/edu-agent"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects/edu-agent.svg" alt="Educator Assistant — Telegram Multi-Agent" /></a>
-    <a href="https://github.com/gabrielefuoco/Reddit-GraphRAG"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects/Reddit-GraphRAG.svg" alt="Reddit GraphRAG" /></a>
-    <a href="https://github.com/gabrielefuoco/High-Precision-Sports-Ball-Tracking"><img width="270" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects/High-Precision-Sports-Ball-Tracking.svg" alt="Sports Ball Tracking — YOLO11" /></a>
+    <a href="https://github.com/gabrielefuoco/legal-graph-rag"><img width="400" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects-wide/legal-graph-rag.svg" alt="Legal GraphRAG" /></a>
+    <a href="https://github.com/gabrielefuoco/Spark-Data-Agent"><img width="400" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects-wide/Spark-Data-Agent.svg" alt="Spark Data Agent" /></a>
+    <a href="https://github.com/gabrielefuoco/YACA"><img width="400" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects-wide/YACA.svg" alt="Graph Recommendation Engine" /></a>
+    <a href="https://github.com/gabrielefuoco/edu-agent"><img width="400" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects-wide/edu-agent.svg" alt="Educator Assistant — Telegram Multi-Agent" /></a>
+    <a href="https://github.com/gabrielefuoco/Reddit-GraphRAG"><img width="400" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects-wide/Reddit-GraphRAG.svg" alt="Reddit GraphRAG" /></a>
+    <a href="https://github.com/gabrielefuoco/High-Precision-Sports-Ball-Tracking"><img width="400" src="https://raw.githubusercontent.com/gabrielefuoco/gabrielefuoco/main/profile/projects-wide/High-Precision-Sports-Ball-Tracking.svg" alt="Sports Ball Tracking — YOLO11" /></a>
   </p>
 
   <p align="left">

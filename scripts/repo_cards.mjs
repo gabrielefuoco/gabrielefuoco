@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates the project cards for the profile README (profile/pins/<repo>.svg).
+// Generates the project cards for the profile README (profile/projects-wide/<repo>.svg).
 // Run from github-profile/: node scripts/repo_cards.mjs
 //
 // Titles and taglines match the portfolio at https://gabrielefuoco.dev
@@ -8,11 +8,11 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
-const OUT_DIR = resolve(process.env.PINS_OUT || 'profile/projects');
+const OUT_DIR = resolve(process.env.PINS_OUT || 'profile/projects-wide');
 
-const W = 270;
-const H = 148;
-const PAD = 14;
+const W = 400;
+const H = 166;
+const PAD = 18;
 
 const BG_TOP = '#0b0f19';
 const BG_BOTTOM = '#101827';
@@ -23,7 +23,7 @@ const META = '#94a3b8';
 const ARROW = '#38bdf8';
 
 const FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif";
-const WRAP_COLS = 48;
+const WRAP_COLS = 58;
 
 const projects = [
   {
@@ -97,18 +97,18 @@ function wrap(text, maxChars) {
 
 function card(p) {
   const descLines = wrap(p.tagline, WRAP_COLS);
-  const titleY = p.titleLines.length === 1 ? 33 : 25;
+  const titleY = p.titleLines.length === 1 ? 34 : 26;
   const titleSvg = p.titleLines
     .map(
       (line, i) =>
-        `<text x="${PAD}" y="${titleY + i * 15}" font-family="${FONT}" font-size="13.5" font-weight="700" fill="${TITLE}">${esc(line)}</text>`,
+        `<text x="${PAD}" y="${titleY + i * 19}" font-family="${FONT}" font-size="17" font-weight="700" fill="${TITLE}">${esc(line)}</text>`,
     )
     .join('\n  ');
 
   const descSvg = descLines
     .map(
       (line, i) =>
-        `<text x="${PAD}" y="${60 + i * 14}" font-family="${FONT}" font-size="10.2" fill="${DESC}">${esc(line)}</text>`,
+        `<text x="${PAD}" y="${69 + i * 17}" font-family="${FONT}" font-size="12" fill="${DESC}">${esc(line)}</text>`,
     )
     .join('\n  ');
 
@@ -119,12 +119,12 @@ function card(p) {
       <stop offset="1" stop-color="${BG_BOTTOM}"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="url(#bg)" stroke="${BORDER}"/>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="12" fill="url(#bg)" stroke="${BORDER}"/>
   ${titleSvg}
-  <text x="${W - PAD}" y="27" text-anchor="end" font-family="${FONT}" font-size="14" fill="${ARROW}">↗</text>
+  <text x="${W - PAD}" y="30" text-anchor="end" font-family="${FONT}" font-size="16" fill="${ARROW}">↗</text>
   ${descSvg}
-  <circle cx="${PAD + 4}" cy="132" r="3.2" fill="${p.color}"/>
-  <text x="${PAD + 13}" y="136" font-family="${FONT}" font-size="10.5" fill="${META}">${esc(p.language)}</text>
+  <circle cx="${PAD + 5}" cy="147" r="3.8" fill="${p.color}"/>
+  <text x="${PAD + 16}" y="151" font-family="${FONT}" font-size="12" fill="${META}">${esc(p.language)}</text>
 </svg>
 `;
 }
