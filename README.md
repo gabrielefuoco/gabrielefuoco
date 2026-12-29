@@ -18,7 +18,7 @@ I'm an AI Engineer in Italy. I hold a master's degree in Computer Engineering (A
 
 I'm interested in AI and computer science more broadly, and I'm more attached to problems than to a particular stack. My repositories collect the projects I have built, with the benchmark I used to check them and the experiments that did not work.
 
-**Open to AI Engineer / Machine Learning Engineer roles, fully remote from Italy.**
+**Open to AI Engineer / Machine Learning Engineer roles.**
 
 ---
 
