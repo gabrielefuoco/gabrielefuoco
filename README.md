@@ -16,7 +16,7 @@
 
 I'm an AI Engineer in Italy. I hold a master's degree in Computer Engineering (AI & Machine Learning) from the University of Calabria, where my thesis became **Legal GraphRAG**.
 
-I'm interested in AI and computer science more broadly, and I'm more attached to problems than to a particular stack. My repositories collect the projects I have built, with the benchmark I used to check them and the experiments that did not work.
+I'm an AI Engineer with a focus on LLM agents and retrieval, and my work also spans other areas of computer science, from data engineering to recommendation systems. The repositories here collect what I have built, with the benchmarks I used and the experiments that did not work.
 
 **Open to AI Engineer / Machine Learning Engineer roles.**
 
